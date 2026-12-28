@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183b34" />
+    <title>Carepath | Health assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="/assets/app.js?v=doctor-signup-1" defer></script>
+  </head>
+  <body>
+    <section class="public-home" id="public-home" aria-labelledby="public-home-title">
+      <header class="public-header">
+        <a class="brand public-brand" href="#home" aria-label="Carepath home"><span class="brand-mark" aria-hidden="true">+</span><span>carepath</span></a>
+        <div class="public-actions"><button class="text-action" id="doctor-signup-button" type="button">Doctor sign up</button><button class="primary-button public-login-button" id="home-login-button" type="button">Login</button></div>
+      </header>
+      <main class="public-main">
+        <section class="public-hero">
+          <div class="public-copy">
+            <p class="eyebrow">CONNECTED DOCTOR–PATIENT CARE</p>
+            <h1 id="public-home-title">Care that keeps your team in sync.</h1>
+            <p class="public-description">A shared care space for patients and doctors to follow health readings, review medicine records, and stay in touch.</p>
+            <button class="primary-button public-cta" id="hero-login-button" type="button">Login to your care space <span aria-hidden="true">→</span></button>
+            <button class="public-signup-link" id="hero-signup-button" type="button">New patient? Sign up with your doctor’s invitation</button>
+            <p class="public-note">Use a private tracker on your own or connect to your doctor when you’re ready.</p>
+          </div>
+          <div class="public-visual" aria-hidden="true">
+            <div class="visual-topline"><span>CARE TEAM</span><span class="visual-live"><i></i> Connected</span></div>
+            <div class="visual-reading"><span>Blood pressure</span><strong>118 <small>/ 76</small></strong><span class="visual-caption">Recent patient reading</span><div class="visual-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="visual-alert"><span class="visual-alert-icon">!</span><span><strong>Care-team alert</strong><small>Doctor-set reading limit reached</small></span></div>
+            <div class="visual-message"><span class="visual-message-mark">+</span><span><strong>Messages</strong><small>Patient and doctor, one private thread</small></span><b>›</b></div>
+          </div>
+        </section>
+        <section class="public-capabilities" aria-label="Carepath capabilities">
+          <article><span class="capability-number">01</span><div><h2>Follow readings</h2><p>Patients record blood pressure and glucose; trends stay attached to their account.</p></div></article>
+          <article><span class="capability-number">02</span><div><h2>Share care alerts</h2><p>Doctor-defined limits can alert both the patient and their assigned doctor.</p></div></article>
+          <article><span class="capability-number">03</span><div><h2>Stay connected</h2><p>Private messages and prescribed medicine records keep the care team in context.</p></div></article>
+        </section>
+      </main>
+      <footer class="public-footer"><span>CAREPATH · CARE TEAM</span><span>Informational support, not emergency monitoring or a diagnosis.</span></footer>
+    </section>
+
+    <section class="login-screen hidden" id="login-screen" aria-labelledby="login-title">
+      <div class="login-panel">
+        <button class="back-home-button" id="back-home-button" type="button">← Back to Home</button>
+        <a class="brand login-brand" href="#home" aria-label="Carepath sign in"><span class="brand-mark" aria-hidden="true">+</span><span>carepath</span></a>
+        <p class="eyebrow">DOCTOR–PATIENT CARE</p>
+        <h1 id="login-title">Sign in to your care space</h1>
+        <p class="heading-copy">Your clinical information is available only to you and your assigned care team.</p>
+        <form id="login-form" class="login-form">
+          <label>Email<input name="email" type="email" autocomplete="username" required maxlength="254" /></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="256" /></label>
+          <button class="primary-button" type="submit">Sign in</button>
+          <p class="login-error" id="login-error" role="alert"></p>
+        </form>
+        <p class="login-signup-prompt">New patient? <button class="text-action" id="login-signup-button" type="button">Create an account with an invite</button></p>
+        <p class="setup-note" id="setup-note" hidden>Doctor registration is available. This prototype does not verify medical credentials; do not use it for real patient data.</p>
+      </div>
+    </section>
+
+    <section class="login-screen hidden" id="doctor-signup-screen" aria-labelledby="doctor-signup-title">
+      <div class="login-panel signup-panel">
+        <button class="back-home-button" id="doctor-signup-back-home" type="button">← Back to Home</button>
+        <a class="brand login-brand" href="#home" aria-label="Carepath home"><span class="brand-mark" aria-hidden="true">+</span><span>carepath</span></a>
+        <p class="eyebrow">DOCTOR ACCOUNT</p>
+        <h1 id="doctor-signup-title">Create your doctor account</h1>
+        <p class="heading-copy">After registration, you can create patient accounts or generate patient invitation codes.</p>
+        <p class="setup-note doctor-verification-warning">This prototype does not verify medical licences, clinic affiliation, or doctor identity. Do not enter real patient information until identity verification and deployment security are implemented.</p>
+        <form id="doctor-signup-form" class="login-form">
+          <label>Doctor name<input name="display_name" autocomplete="name" required maxlength="120" /></label>
+          <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+          <label>Create password<input name="password" type="password" autocomplete="new-password" minlength="12" required maxlength="256" /></label>
+          <button class="primary-button" type="submit">Create doctor account</button>
+          <p class="login-error" id="doctor-signup-error" role="alert"></p>
+        </form>
+        <p class="login-signup-prompt">Already registered? <button class="text-action" id="doctor-signup-login-button" type="button">Sign in</button></p>
+      </div>
+    </section>
+
+    <section class="login-screen hidden" id="signup-screen" aria-labelledby="signup-title">
+      <div class="login-panel signup-panel">
+        <button class="back-home-button" id="signup-back-home-button" type="button">← Back to Home</button>
+        <a class="brand login-brand" href="#home" aria-label="Carepath home"><span class="brand-mark" aria-hidden="true">+</span><span>carepath</span></a>
+        <p class="eyebrow">PATIENT ACCOUNT</p>
+        <h1 id="signup-title">Join your care team</h1>
+        <p class="heading-copy">Use Carepath on your own, or connect to your doctor with a one-time invitation code.</p>
+        <form id="signup-form" class="login-form">
+          <fieldset class="signup-mode"><legend>How will you use Carepath?</legend><label><input type="radio" name="connection_mode" value="independent" checked /> Use independently</label><label><input type="radio" name="connection_mode" value="doctor" /> Connect to my doctor</label></fieldset>
+          <div id="signup-invite-field" hidden><label>Doctor invitation code<input name="invitation_code" autocomplete="one-time-code" maxlength="100" /></label></div>
+          <label>Your name<input name="display_name" autocomplete="name" required maxlength="120" /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+          <label>Age (optional)<input name="age" type="number" min="0" max="120" /></label>
+          <label>Known allergies (optional)<input name="allergies" placeholder="Separate entries with commas" /></label>
+          <label>Create password<input name="password" type="password" autocomplete="new-password" minlength="12" required maxlength="256" /></label>
+          <button class="primary-button" type="submit">Create patient account</button>
+          <p class="login-error" id="signup-error" role="alert"></p>
+        </form>
+        <p class="login-signup-prompt">Already registered? <button class="text-action" id="signup-login-button" type="button">Sign in</button></p>
+      </div>
+    </section>
+
+    <div class="app-shell hidden" id="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#assistant" aria-label="Carepath home">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span>carepath</span>
+        </a>
+        <p class="sidebar-label">Your workspace</p>
+        <nav class="navigation" aria-label="Main navigation">
+          <button class="nav-item active" data-view="home" type="button"><span aria-hidden="true">⌂</span> Home</button>
+          <button class="nav-item" data-view="patients" data-roles="doctor" type="button"><span aria-hidden="true">♧</span> Patients</button>
+          <button class="nav-item" data-view="assistant" data-roles="patient" type="button"><span aria-hidden="true">◌</span> Medicine AI</button>
+          <button class="nav-item" data-view="medicines" data-roles="patient" type="button"><span aria-hidden="true">＋</span> Medicines</button>
+          <button class="nav-item" data-view="readings" data-roles="patient" type="button"><span aria-hidden="true">⌁</span> Health log</button>
+          <button class="nav-item" data-view="messages" data-requires-doctor type="button"><span aria-hidden="true">□</span> Messages</button>
+          <button class="nav-item" data-view="profile" data-roles="patient" type="button"><span aria-hidden="true">○</span> My profile</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="connection-line"><span class="status-dot ready"></span><span id="account-role-label">Signed in</span></div>
+          <p id="sidebar-privacy-note">Patient information is shared only with the assigned doctor.</p>
+          <button class="sidebar-logout" id="logout-button" type="button">Sign out</button>
+          <span class="build-label">CAREPATH · CARE TEAM</span>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark" aria-hidden="true">+</span> carepath</div>
+          <span class="topbar-note">Your health, your conversation</span>
+          <div class="account-actions"><span id="account-name"></span><button class="profile-shortcut" id="top-logout-button" type="button" aria-label="Sign out">Sign out</button></div>
+        </header>
+
+        <section class="view" id="assistant-view" aria-labelledby="assistant-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">PRIVATE-FIRST HEALTH COMPANION</p>
+              <h1 id="assistant-title">Medicine questions</h1>
+              <p class="heading-copy">Ask about your prescribed medicines, ingredients, and precautions. Your doctor makes treatment decisions.</p>
+            </div>
+            <label class="cloud-toggle" for="cloud-enabled">
+              <input id="cloud-enabled" type="checkbox" />
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>Cloud answers</span>
+            </label>
+          </div>
+
+          <div class="assistant-layout">
+            <section class="chat-panel" aria-label="Assistant conversation">
+              <div class="chat-toolbar">
+                <div class="assistant-identity"><span class="assistant-avatar" aria-hidden="true">+</span><span><strong>Carepath assistant</strong><small>Health information, not a diagnosis</small></span></div>
+                <label class="language-picker">Response language
+                  <select id="language-select" aria-label="Response language">
+                    <option>English</option>
+                    <option>Hindi</option>
+                  </select>
+                </label>
+              </div>
+              <div class="conversation" id="conversation" aria-live="polite" aria-relevant="additions">
+                <article class="message assistant-message">
+                  <span class="message-avatar" aria-hidden="true">+</span>
+                  <div class="message-body"><span class="message-author">Carepath</span><p>Ask about your prescribed medicines, saved doses, or possible medicine precautions. I provide information only and cannot prescribe or change your doctor's orders.</p></div>
+                </article>
+                <div class="suggestions" aria-label="Suggested questions">
+                  <button type="button" class="suggestion" data-question="What is my medicine schedule today?">Today’s medicine schedule <span aria-hidden="true">↗</span></button>
+                  <button type="button" class="suggestion" data-question="Is Dolo the same ingredient as paracetamol?">Compare Dolo and paracetamol <span aria-hidden="true">↗</span></button>
+                  <button type="button" class="suggestion" data-question="What precautions should I know about my prescribed medicines?">Medicine precautions <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+              <form class="composer" id="chat-form">
+                <label class="sr-only" for="chat-input">Your message</label>
+                <textarea id="chat-input" rows="2" maxlength="2000" placeholder="Ask a health question..." required></textarea>
+                <div class="composer-bottom"><span>For emergencies, contact local emergency services.</span><button class="send-button" type="submit" aria-label="Send message">Send <span aria-hidden="true">↑</span></button></div>
+              </form>
+            </section>
+
+            <aside class="context-column" aria-label="Your health context">
+              <section class="context-section">
+                <div class="section-heading"><h2>Your profile</h2><button class="text-action" data-view="profile" type="button">Edit</button></div>
+                <p class="context-value" id="context-age">Age not added</p>
+                <p class="context-subtitle" id="context-profile-status">Safety details need review</p>
+                <div class="tag-list" id="allergy-tags"><span class="empty-tag">No allergies recorded</span></div>
+              </section>
+              <section class="context-section">
+                <div class="section-heading"><h2>Medicines</h2><button class="text-action" data-view="medicines" type="button">Manage</button></div>
+                <div class="compact-list" id="context-medicines"><p class="empty-copy">No saved medicines yet.</p></div>
+              </section>
+              <section class="context-section readings-context">
+                <div class="section-heading"><h2>Latest readings</h2><button class="text-action" data-view="readings" type="button">View log</button></div>
+                <div class="reading-pair"><span>Blood pressure</span><strong id="context-bp">—</strong></div>
+                <div class="reading-pair"><span>Blood glucose</span><strong id="context-glucose">—</strong></div>
+              </section>
+              <p class="context-disclaimer">Profile details are used for local guidance. This app cannot verify drug interactions or guarantee a medicine is safe for you.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view active" id="home-view" aria-labelledby="home-title">
+          <div id="doctor-home" hidden>
+            <div class="page-heading"><div><p class="eyebrow">CARE TEAM OVERVIEW</p><h1 id="home-title">Your patients</h1><p class="heading-copy">Review assigned patients and new health alerts.</p></div><button class="primary-button" data-view="patients" type="button">Add patient</button></div>
+            <section class="home-reminders"><div class="section-heading"><div><p class="eyebrow">NEEDS REVIEW</p><h2>Patient alerts</h2></div><span class="section-count" id="doctor-alert-count">0</span></div><div class="alert-list" id="doctor-alerts"></div></section>
+            <section class="full-section"><div class="section-heading"><h2>Assigned patients</h2><span class="section-count" id="doctor-patient-count">0</span></div><div id="doctor-patients" class="patient-grid"></div></section>
+          </div>
+          <div id="patient-home">
+          <div class="page-heading"><div><p class="eyebrow">YOUR HEALTH RECORD</p><h1 id="patient-home-title">Your health at a glance</h1><p class="heading-copy">Your readings, doctor-set alert limits, and care reminders.</p></div><span class="today-label" id="today-label"></span></div>
+          <div class="metrics-grid">
+            <article class="metric-card"><span>Blood pressure</span><strong id="home-bp-value">—</strong><small id="home-bp-status">No reading saved</small></article>
+            <article class="metric-card glucose-metric"><span>Blood glucose / sugar</span><strong id="home-glucose-value">—</strong><small id="home-glucose-status">No reading saved</small></article>
+            <article class="metric-card medicine-metric"><span>Next saved medicine</span><strong id="home-next-dose">—</strong><small id="home-next-dose-detail">No schedule saved</small></article>
+            <article class="metric-card"><span>Recorded readings</span><strong id="home-reading-count">0</strong><small>latest entries shown below</small></article>
+          </div>
+          <div class="charts-grid">
+            <section class="chart-panel"><div class="section-heading"><div><p class="eyebrow">MEASUREMENT TREND</p><h2>Blood pressure</h2></div><span class="chart-unit">mmHg</span></div><div class="chart-frame"><canvas id="bp-chart" role="img" aria-label="Blood pressure trend graph"></canvas><p class="chart-empty" id="bp-chart-empty">Log blood pressure readings to see your trend.</p></div><p class="guidance-note" id="home-bp-guidance">A reading is a snapshot, not a diagnosis.</p></section>
+            <section class="chart-panel"><div class="section-heading"><div><p class="eyebrow">MEASUREMENT TREND</p><h2>Blood glucose / sugar</h2></div><span class="chart-unit">mg/dL equivalent</span></div><div class="chart-frame"><canvas id="glucose-chart" role="img" aria-label="Blood glucose trend graph"></canvas><p class="chart-empty" id="glucose-chart-empty">Log glucose readings to see your trend.</p></div><p class="guidance-note" id="home-glucose-guidance">Targets vary by timing and personal care plan.</p></section>
+          </div>
+          <section class="home-reminders"><div class="section-heading"><div><p class="eyebrow">TODAY</p><h2>Reminders</h2></div><span class="reminder-caption">Based on your saved schedule</span></div><div class="reminder-list" id="reminder-list"></div><p class="reminder-footnote">These reminders appear while the app is open. They are not push notifications or a substitute for your clinician’s instructions.</p></section>
+          <section class="home-reminders patient-alert-panel"><div class="section-heading"><div><p class="eyebrow">CARE TEAM</p><h2>Your health alerts</h2></div><span class="section-count" id="patient-alert-count">0</span></div><div class="alert-list" id="patient-alerts"></div></section>
+          <div class="home-lower-grid">
+            <section class="full-section"><div class="section-heading"><h2>Medicine schedule</h2><button class="text-action" data-view="medicines" type="button">Manage</button></div><div id="home-schedule" class="schedule-list"></div></section>
+            <section class="full-section"><div class="section-heading"><h2>Recent readings</h2><button class="text-action" data-view="readings" type="button">View log</button></div><div id="home-readings" class="reading-list"></div></section>
+          </div>
+          </div>
+        </section>
+
+        <section class="view" id="patients-view" aria-labelledby="patients-title">
+          <div class="page-heading"><div><p class="eyebrow">DOCTOR WORKSPACE</p><h1 id="patients-title">Patient records</h1><p class="heading-copy">Add patients and review their readings, doctor-set alert limits, medicines, and care-team messages.</p></div></div>
+          <section class="form-section doctor-add-patient"><h2>Add a patient account</h2><form id="add-patient-form" class="inline-form"><label>Patient name<input name="display_name" required maxlength="120" /></label><label>Email<input name="email" type="email" required maxlength="254" /></label><label>Temporary password<input name="password" type="password" minlength="12" required maxlength="256" /></label><label>Age<input name="age" type="number" min="0" max="120" /></label><label class="wide-field">Known allergies<input name="allergies" placeholder="Comma-separated" /></label><button class="primary-button" type="submit">Create patient</button></form><p class="form-note">Share the temporary password privately and ask the patient to change it. Use HTTPS before accessing this app over a network.</p></section>
+          <section class="form-section invite-section"><div><h2>Invite a patient to sign up</h2><p class="form-note">Generate a one-time code that expires in 48 hours. Share it privately with the patient.</p></div><button class="secondary-button" id="generate-invite-button" type="button">Generate signup code</button><div class="invite-result" id="invite-result" hidden><span>One-time patient invitation</span><code id="invite-code"></code><small id="invite-expiry"></small><button class="text-action" id="copy-invite-button" type="button">Copy code</button></div></section>
+          <section class="full-section"><div class="section-heading"><h2>Assigned patients</h2><span class="section-count" id="patient-page-count">0</span></div><div id="patient-page-list" class="patient-grid"></div></section>
+          <section class="patient-detail-panel" id="doctor-patient-detail" hidden>
+            <div class="section-heading"><div><p class="eyebrow">PATIENT RECORD</p><h2 id="selected-patient-name">Select a patient</h2></div><button class="text-action" id="close-patient-detail" type="button">Close</button></div>
+            <p id="selected-patient-meta" class="context-subtitle"></p>
+            <div class="threshold-editor"><h3>Doctor-set alert limits</h3><p>Alerts are generated when a reading reaches these values; they are not diagnoses.</p><form id="threshold-form" class="threshold-grid"><label>High systolic BP (mmHg)<input name="systolic_high" type="number" min="1" max="1000" /></label><label>High diastolic BP (mmHg)<input name="diastolic_high" type="number" min="1" max="1000" /></label><label>High glucose (mg/dL)<input name="glucose_high_mg_dl" type="number" min="1" max="1000" /></label><label>Low glucose (mg/dL)<input name="glucose_low_mg_dl" type="number" min="1" max="1000" /></label><button class="primary-button" type="submit">Save alert limits</button></form></div>
+            <div class="selected-patient-columns"><section><h3>Current medicines</h3><div id="selected-patient-medicines" class="medicine-list"></div><form id="doctor-medicine-form" class="stacked-form"><label>Prescribed medicine<input name="name" required maxlength="120" /></label><label>Dose as prescribed<input name="dose" required maxlength="120" /></label><label>Schedule<input name="schedule" maxlength="200" placeholder="e.g. morning, after food" /></label><button class="primary-button" type="submit">Add medicine record</button></form></section><section><h3>Recent readings</h3><div id="selected-patient-vitals" class="reading-list"></div></section></div>
+          </section>
+        </section>
+
+        <section class="view" id="medicines-view" aria-labelledby="medicines-title">
+          <div class="page-heading"><div><p class="eyebrow">MEDICATION TRACKER</p><h1 id="medicines-title">Your medicines</h1><p class="heading-copy">Record schedules from your prescription. This is a reminder, not a prescription.</p></div></div>
+          <section class="full-section"><div class="section-heading"><h2>Saved schedule</h2><span class="section-count" id="medicine-count">0</span></div><div id="medicine-list" class="medicine-list"></div></section>
+        </section>
+
+        <section class="view" id="readings-view" aria-labelledby="readings-title">
+          <div class="page-heading"><div><p class="eyebrow">MEASUREMENTS</p><h1 id="readings-title">Health log</h1><p class="heading-copy">Track blood pressure and glucose over time. Individual targets vary.</p></div></div>
+          <div class="reading-forms">
+            <form id="bp-form" class="form-section data-form"><h2>Log blood pressure</h2><label>Systolic<input name="systolic" type="number" min="40" max="300" required placeholder="120" /></label><label>Diastolic<input name="diastolic" type="number" min="20" max="200" required placeholder="80" /></label><button class="primary-button" type="submit">Save BP</button></form>
+            <form id="glucose-form" class="form-section data-form"><h2>Log blood glucose</h2><label>Reading<input name="value" type="number" min="0.1" step="0.1" required placeholder="100" /></label><label>Unit<select name="unit"><option>mg/dL</option><option>mmol/L</option></select></label><label>Context<select name="context"><option>Fasting</option><option>Before meal</option><option>2 hours after meal</option><option>Random</option></select></label><button class="primary-button" type="submit">Save glucose</button></form>
+          </div>
+          <section class="full-section"><div class="section-heading"><h2>Recent measurements</h2><span class="section-count" id="reading-count">0</span></div><div id="reading-history" class="reading-list"></div></section>
+        </section>
+
+        <section class="view" id="messages-view" aria-labelledby="messages-title">
+          <div class="page-heading"><div><p class="eyebrow">SECURE CARE-TEAM CHAT</p><h1 id="messages-title">Messages</h1><p class="heading-copy" id="messages-subtitle">Talk with your assigned care partner.</p></div></div>
+          <div class="message-layout">
+            <aside class="thread-list" id="doctor-thread-list" hidden><h2>Patient conversations</h2><div id="thread-patients"></div></aside>
+            <section class="thread-panel"><div class="thread-heading"><strong id="thread-title">Your care team</strong><span>Messages are stored with this patient record.</span></div><div id="thread-messages" class="thread-messages" aria-live="polite"></div><form id="message-form" class="composer"><label class="sr-only" for="message-input">Message</label><textarea id="message-input" rows="2" maxlength="4000" placeholder="Write a message..." required></textarea><div class="composer-bottom"><span>Do not use chat for emergencies.</span><button class="send-button" type="submit">Send <span aria-hidden="true">↑</span></button></div></form></section>
+          </div>
+        </section>
+
+        <section class="view" id="profile-view" aria-labelledby="profile-title">
+          <div class="page-heading"><div><p class="eyebrow">PERSONAL SAFETY CONTEXT</p><h1 id="profile-title">My profile</h1><p class="heading-copy">These details stay local and help the assistant avoid unsupported personal medicine suggestions.</p></div></div>
+          <form id="profile-form" class="profile-form form-section">
+            <label>Age in years<input name="age" type="number" min="0" max="120" placeholder="Leave blank if unknown" /></label>
+            <label>Known allergies <span class="field-hint">Separate entries with commas</span><textarea name="allergies" rows="3" placeholder="e.g. penicillin, peanuts"></textarea></label>
+            <p class="form-note">Current medicines are shown in Medicines and are shared with your doctor only when connected. The assistant cannot confirm an interaction is absent.</p>
+            <button class="primary-button" type="submit">Save profile</button>
+          </form>
+          <section class="form-section connect-doctor-section" id="connect-doctor-section" hidden>
+            <h2>Connect to a doctor</h2>
+            <p class="form-note">Enter a one-time code from your doctor to share your care record and enable care-team messages and alerts.</p>
+            <form id="connect-doctor-form" class="inline-form"><label>Doctor invitation code<input name="invitation_code" required maxlength="100" /></label><button class="primary-button" type="submit">Connect account</button></form>
+          </section>
+          <form id="password-form" class="profile-form form-section password-form">
+            <h2>Change password</h2>
+            <label>Current password<input name="current_password" type="password" autocomplete="current-password" required maxlength="256" /></label>
+            <label>New password<input name="new_password" type="password" autocomplete="new-password" minlength="12" required maxlength="256" /></label>
+            <button class="primary-button" type="submit">Update password</button>
+          </form>
+        </section>
+
+        <footer class="app-footer">Carepath is an educational tool, not medical advice. Never delay urgent care or change a medicine based on this app.</footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
