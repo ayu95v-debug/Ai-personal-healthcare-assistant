@@ -7,6 +7,7 @@ from datetime import timedelta
 import hashlib
 import hmac
 import json
+import os
 from pathlib import Path
 import secrets
 import sqlite3
@@ -15,19 +16,34 @@ from typing import Any
 from backend.personal_health import DEFAULT_DB_PATH
 
 
+def _database_path(db_path: str | Path | None = None) -> Path:
+    """Resolve the SQLite path at runtime.
+
+    An explicit db_path has highest priority, followed by CAREPATH_DB_PATH.
+    Vercel's function filesystem is read-only, so deployments use /tmp for
+    temporary smoke testing. Local development keeps personal_health's path.
+    Note: /tmp is ephemeral and must not be used for real patient records.
+    """
+    if db_path is not None:
+        return Path(db_path).expanduser()
+
+    configured_path = os.getenv("CAREPATH_DB_PATH")
+    if configured_path:
+        return Path(configured_path).expanduser()
+
+    # Vercel sets VERCEL automatically. The filesystem check also covers
+    # environments where the variable was not propagated to the function.
+    if os.getenv("VERCEL") or os.getenv("VERCEL_ENV") or Path("/var/task").exists():
+        return Path("/tmp/carepath-health.sqlite3")
+
+    return Path(DEFAULT_DB_PATH)
+
+
 def _connect(db_path: str | Path | None = None) -> sqlite3.Connection:
-    """
-    Connect to the Carepath SQLite database.
+    """Connect to the Carepath SQLite database and ensure its schema exists."""
+    path = _database_path(db_path)
 
-    Local:
-        Uses the database path from personal_health.py.
-
-    Vercel:
-        Uses /tmp for temporary deployment testing.
-    """
-    path = Path(db_path) if db_path is not None else DEFAULT_DB_PATH
-
-    # Create database directory if it doesn't exist
+    # Create database directory if it doesn't exist.
     path.parent.mkdir(parents=True, exist_ok=True)
 
     connection = sqlite3.connect(
