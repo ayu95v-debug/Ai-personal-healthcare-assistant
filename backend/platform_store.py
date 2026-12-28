@@ -16,11 +16,30 @@ from backend.personal_health import DEFAULT_DB_PATH
 
 
 def _connect(db_path: str | Path | None = None) -> sqlite3.Connection:
+    """
+    Connect to the Carepath SQLite database.
+
+    Local:
+        Uses the database path from personal_health.py.
+
+    Vercel:
+        Uses /tmp for temporary deployment testing.
+    """
     path = Path(db_path) if db_path is not None else DEFAULT_DB_PATH
+
+    # Create database directory if it doesn't exist
     path.parent.mkdir(parents=True, exist_ok=True)
-    connection = sqlite3.connect(path, timeout=10)
+
+    connection = sqlite3.connect(
+        str(path),
+        timeout=10,
+    )
+
     connection.row_factory = sqlite3.Row
+
+    # Enable foreign key constraints
     connection.execute("PRAGMA foreign_keys = ON")
+
     connection.executescript(
         """
         CREATE TABLE IF NOT EXISTS platform_users (
@@ -33,104 +52,99 @@ def _connect(db_path: str | Path | None = None) -> sqlite3.Connection:
             age INTEGER,
             allergies_json TEXT NOT NULL DEFAULT '[]',
             created_at TEXT NOT NULL,
-            CHECK ((role = 'doctor' AND doctor_id IS NULL) OR
-                     role = 'patient')
+            CHECK (
+                (role = 'doctor' AND doctor_id IS NULL)
+                OR role = 'patient'
+            )
         );
+
         CREATE TABLE IF NOT EXISTS patient_invites (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            doctor_id INTEGER NOT NULL REFERENCES platform_users(id) ON DELETE CASCADE,
+            doctor_id INTEGER NOT NULL
+                REFERENCES platform_users(id) ON DELETE CASCADE,
             code_hash TEXT NOT NULL UNIQUE,
             expires_at TEXT NOT NULL,
             used_at TEXT,
             created_at TEXT NOT NULL
         );
+
         CREATE TABLE IF NOT EXISTS patient_thresholds (
-            patient_id INTEGER PRIMARY KEY REFERENCES platform_users(id) ON DELETE CASCADE,
+            patient_id INTEGER PRIMARY KEY
+                REFERENCES platform_users(id) ON DELETE CASCADE,
             systolic_high REAL,
             diastolic_high REAL,
             glucose_high_mg_dl REAL,
             glucose_low_mg_dl REAL,
             updated_at TEXT NOT NULL
         );
+
         CREATE TABLE IF NOT EXISTS patient_medications (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            patient_id INTEGER NOT NULL REFERENCES platform_users(id) ON DELETE CASCADE,
+            patient_id INTEGER NOT NULL
+                REFERENCES platform_users(id) ON DELETE CASCADE,
             name TEXT NOT NULL,
             dose TEXT NOT NULL,
             schedule TEXT NOT NULL DEFAULT '',
             active INTEGER NOT NULL DEFAULT 1,
             created_at TEXT NOT NULL
         );
+
         CREATE TABLE IF NOT EXISTS patient_vitals (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            patient_id INTEGER NOT NULL REFERENCES platform_users(id) ON DELETE CASCADE,
-            kind TEXT NOT NULL CHECK (kind IN ('blood_pressure', 'glucose')),
+            patient_id INTEGER NOT NULL
+                REFERENCES platform_users(id) ON DELETE CASCADE,
+            kind TEXT NOT NULL
+                CHECK (kind IN ('blood_pressure', 'glucose')),
             value REAL NOT NULL,
             secondary_value REAL,
             unit TEXT NOT NULL,
             context TEXT NOT NULL DEFAULT '',
             recorded_at TEXT NOT NULL
         );
+
         CREATE TABLE IF NOT EXISTS patient_alerts (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            patient_id INTEGER NOT NULL REFERENCES platform_users(id) ON DELETE CASCADE,
-            vital_id INTEGER REFERENCES patient_vitals(id) ON DELETE SET NULL,
+            patient_id INTEGER NOT NULL
+                REFERENCES platform_users(id) ON DELETE CASCADE,
+            vital_id INTEGER
+                REFERENCES patient_vitals(id) ON DELETE SET NULL,
             severity TEXT NOT NULL,
             message TEXT NOT NULL,
             created_at TEXT NOT NULL,
             patient_read INTEGER NOT NULL DEFAULT 0,
             doctor_read INTEGER NOT NULL DEFAULT 0
         );
+
         CREATE TABLE IF NOT EXISTS patient_messages (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            patient_id INTEGER NOT NULL REFERENCES platform_users(id) ON DELETE CASCADE,
-            sender_id INTEGER NOT NULL REFERENCES platform_users(id),
+            patient_id INTEGER NOT NULL
+                REFERENCES platform_users(id) ON DELETE CASCADE,
+            sender_id INTEGER NOT NULL
+                REFERENCES platform_users(id),
             body TEXT NOT NULL,
             created_at TEXT NOT NULL,
             patient_read INTEGER NOT NULL DEFAULT 0,
             doctor_read INTEGER NOT NULL DEFAULT 0
         );
+
         CREATE INDEX IF NOT EXISTS idx_patient_vitals_latest
             ON patient_vitals(patient_id, recorded_at DESC, id DESC);
+
         CREATE INDEX IF NOT EXISTS idx_patient_alerts_unread
-            ON patient_alerts(patient_id, doctor_read, patient_read, created_at DESC);
+            ON patient_alerts(
+                patient_id,
+                doctor_read,
+                patient_read,
+                created_at DESC
+            );
+
         CREATE INDEX IF NOT EXISTS idx_patient_messages_thread
             ON patient_messages(patient_id, created_at, id);
         """
     )
-    user_schema = connection.execute(
-        "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'platform_users'"
-    ).fetchone()["sql"]
-    if "doctor_id IS NOT NULL" in user_schema:
-        connection.execute("PRAGMA foreign_keys = OFF")
-        connection.executescript(
-            """
-            BEGIN IMMEDIATE;
-            CREATE TABLE platform_users_migration (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                email TEXT NOT NULL UNIQUE,
-                display_name TEXT NOT NULL,
-                password_hash TEXT NOT NULL,
-                role TEXT NOT NULL CHECK (role IN ('doctor', 'patient')),
-                doctor_id INTEGER REFERENCES platform_users_migration(id),
-                age INTEGER,
-                allergies_json TEXT NOT NULL DEFAULT '[]',
-                created_at TEXT NOT NULL,
-                CHECK ((role = 'doctor' AND doctor_id IS NULL) OR
-                       role = 'patient')
-            );
-            INSERT INTO platform_users_migration
-                (id, email, display_name, password_hash, role, doctor_id, age,
-                 allergies_json, created_at)
-            SELECT id, email, display_name, password_hash, role, doctor_id, age,
-                   allergies_json, created_at
-            FROM platform_users;
-            DROP TABLE platform_users;
-            ALTER TABLE platform_users_migration RENAME TO platform_users;
-            COMMIT;
-            """
-        )
-        connection.execute("PRAGMA foreign_keys = ON")
+
+    connection.commit()
+
     return connection
 
 

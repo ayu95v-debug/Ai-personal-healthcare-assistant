@@ -4,10 +4,18 @@ from __future__ import annotations
 
 from datetime import datetime
 from pathlib import Path
+import os
 import sqlite3
 
 
-DEFAULT_DB_PATH = Path(__file__).resolve().parents[1] / "data" / "health-log.sqlite3"
+# Vercel serverless functions have a temporary writable directory at /tmp.
+# Use it only for deployment smoke tests; it is NOT persistent storage.
+if os.getenv("VERCEL"):
+    DEFAULT_DB_PATH = Path("/tmp/carepath-health.sqlite3")
+else:
+    DEFAULT_DB_PATH = (
+        Path(__file__).resolve().parents[1] / "data" / "health-log.sqlite3"
+    )
 
 
 def _connect(db_path: str | Path | None = None) -> sqlite3.Connection:
