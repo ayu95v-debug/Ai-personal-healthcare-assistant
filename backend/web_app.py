@@ -23,10 +23,15 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB_ROOT = ROOT / "frontend" / "web"
 app = FastAPI(title="Carepath Health Assistant")
 app.mount("/assets", StaticFiles(directory=WEB_ROOT), name="assets")
-session_secret = os.environ.get("CAREPATH_SESSION_SECRET") or secrets.token_urlsafe(48)
-if not os.environ.get("CAREPATH_SESSION_SECRET"):
+session_secret = os.environ.get("CAREPATH_SESSION_SECRET")
+if not session_secret and (os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV")):
+    raise RuntimeError(
+        "CAREPATH_SESSION_SECRET must be configured in Vercel to keep login sessions stable."
+    )
+if not session_secret:
+    session_secret = secrets.token_urlsafe(48)
     logging.getLogger(__name__).warning(
-        "CAREPATH_SESSION_SECRET is unset; sessions will expire when this process restarts."
+        "CAREPATH_SESSION_SECRET is unset; local sessions will expire when the process restarts."
     )
 app.add_middleware(
     SessionMiddleware,
